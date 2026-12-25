@@ -523,16 +523,7 @@
         "tutorials"
       ],
       "category": "documentation",
-      "strict": true,
-      "commands": [
-        "./commands/doc-generate.md",
-        "./commands/code-explain.md"
-      ],
-      "agents": [
-        "./agents/docs-architect.md",
-        "./agents/tutorial-engineer.md",
-        "./agents/code-reviewer.md"
-      ]
+      "strict": true
     },
     {
       "name": "debugging-toolkit",
@@ -553,14 +544,7 @@
         "essential"
       ],
       "category": "development",
-      "strict": true,
-      "commands": [
-        "./commands/smart-debug.md"
-      ],
-      "agents": [
-        "./agents/debugger.md",
-        "./agents/dx-optimizer.md"
-      ]
+      "strict": true
     },
     {
       "name": "git-pr-workflows",
@@ -582,15 +566,7 @@
         "essential"
       ],
       "category": "workflows",
-      "strict": true,
-      "commands": [
-        "./commands/pr-enhance.md",
-        "./commands/onboard.md",
-        "./commands/git-workflow.md"
-      ],
-      "agents": [
-        "./agents/code-reviewer.md"
-      ]
+      "strict": true
     },
     {
       "name": "backend-development",
@@ -615,23 +591,7 @@
         "distributed-systems"
       ],
       "category": "development",
-      "strict": true,
-      "commands": [
-        "./commands/feature-development.md"
-      ],
-      "agents": [
-        "./agents/backend-architect.md",
-        "./agents/graphql-architect.md",
-        "./agents/tdd-orchestrator.md",
-        "./agents/temporal-python-pro.md"
-      ],
-      "skills": [
-        "./skills/api-design-principles",
-        "./skills/architecture-patterns",
-        "./skills/microservices-patterns",
-        "./skills/workflow-orchestration-patterns",
-        "./skills/temporal-python-testing"
-      ]
+      "strict": true
     },
     {
       "name": "frontend-mobile-development",
@@ -653,14 +613,7 @@
         "cross-platform"
       ],
       "category": "development",
-      "strict": true,
-      "commands": [
-        "./commands/component-scaffold.md"
-      ],
-      "agents": [
-        "./agents/frontend-developer.md",
-        "./agents/mobile-developer.md"
-      ]
+      "strict": true
     },
     {
       "name": "full-stack-orchestration",
@@ -682,16 +635,7 @@
         "testing"
       ],
       "category": "workflows",
-      "strict": true,
-      "commands": [
-        "./commands/full-stack-feature.md"
-      ],
-      "agents": [
-        "./agents/test-automator.md",
-        "./agents/security-auditor.md",
-        "./agents/performance-engineer.md",
-        "./agents/deployment-engineer.md"
-      ]
+      "strict": true
     },
     {
       "name": "unit-testing",
@@ -713,14 +657,7 @@
         "automation"
       ],
       "category": "testing",
-      "strict": true,
-      "commands": [
-        "./commands/test-generate.md"
-      ],
-      "agents": [
-        "./agents/test-automator.md",
-        "./agents/debugger.md"
-      ]
+      "strict": true
     },
     {
       "name": "tdd-workflows",
@@ -741,17 +678,7 @@
         "red-green-refactor"
       ],
       "category": "workflows",
-      "strict": true,
-      "commands": [
-        "./commands/tdd-cycle.md",
-        "./commands/tdd-red.md",
-        "./commands/tdd-green.md",
-        "./commands/tdd-refactor.md"
-      ],
-      "agents": [
-        "./agents/tdd-orchestrator.md",
-        "./agents/code-reviewer.md"
-      ]
+      "strict": true
     },
     {
       "name": "code-review-ai",
@@ -772,13 +699,7 @@
         "quality"
       ],
       "category": "quality",
-      "strict": true,
-      "commands": [
-        "./commands/ai-review.md"
-      ],
-      "agents": [
-        "./agents/architect-review.md"
-      ]
+      "strict": true
     },
     {
       "name": "code-refactoring",
@@ -799,16 +720,7 @@
         "cleanup"
       ],
       "category": "utilities",
-      "strict": true,
-      "commands": [
-        "./commands/refactor-clean.md",
-        "./commands/tech-debt.md",
-        "./commands/context-restore.md"
-      ],
-      "agents": [
-        "./agents/legacy-modernizer.md",
-        "./agents/code-reviewer.md"
-      ]
+      "strict": true
     },
     {
       "name": "dependency-management",
@@ -830,13 +742,7 @@
         "upgrades"
       ],
       "category": "utilities",
-      "strict": true,
-      "commands": [
-        "./commands/deps-audit.md"
-      ],
-      "agents": [
-        "./agents/legacy-modernizer.md"
-      ]
+      "strict": true
     },
     {
       "name": "error-debugging",
@@ -857,16 +763,7 @@
         "troubleshooting"
       ],
       "category": "utilities",
-      "strict": true,
-      "commands": [
-        "./commands/error-analysis.md",
-        "./commands/error-trace.md",
-        "./commands/multi-agent-review.md"
-      ],
-      "agents": [
-        "./agents/debugger.md",
-        "./agents/error-detective.md"
-      ]
+      "strict": true
     },
     {
       "name": "team-collaboration",
@@ -887,14 +784,7 @@
         "issue-management"
       ],
       "category": "utilities",
-      "strict": true,
-      "commands": [
-        "./commands/issue.md",
-        "./commands/standup-notes.md"
-      ],
-      "agents": [
-        "./agents/dx-optimizer.md"
-      ]
+      "strict": true
     },
     {
       "name": "llm-application-dev",
@@ -917,22 +807,7 @@
         "claude"
       ],
       "category": "ai-ml",
-      "strict": true,
-      "commands": [
-        "./commands/langchain-agent.md",
-        "./commands/ai-assistant.md",
-        "./commands/prompt-optimize.md"
-      ],
-      "agents": [
-        "./agents/ai-engineer.md",
-        "./agents/prompt-engineer.md"
-      ],
-      "skills": [
-        "./skills/langchain-architecture",
-        "./skills/llm-evaluation",
-        "./skills/prompt-engineering-patterns",
-        "./skills/rag-implementation"
-      ]
+      "strict": true
     },
     {
       "name": "agent-orchestration",
@@ -953,14 +828,7 @@
         "optimization"
       ],
       "category": "ai-ml",
-      "strict": true,
-      "commands": [
-        "./commands/multi-agent-optimize.md",
-        "./commands/improve-agent.md"
-      ],
-      "agents": [
-        "./agents/context-manager.md"
-      ]
+      "strict": true
     },
     {
       "name": "context-management",
@@ -981,14 +849,7 @@
         "memory"
       ],
       "category": "ai-ml",
-      "strict": true,
-      "commands": [
-        "./commands/context-save.md",
-        "./commands/context-restore.md"
-      ],
-      "agents": [
-        "./agents/context-manager.md"
-      ]
+      "strict": true
     },
     {
       "name": "machine-learning-ops",
@@ -1011,18 +872,7 @@
         "mlflow"
       ],
       "category": "ai-ml",
-      "strict": true,
-      "commands": [
-        "./commands/ml-pipeline.md"
-      ],
-      "agents": [
-        "./agents/data-scientist.md",
-        "./agents/ml-engineer.md",
-        "./agents/mlops-engineer.md"
-      ],
-      "skills": [
-        "./skills/ml-pipeline-workflow"
-      ]
+      "strict": true
     },
     {
       "name": "data-engineering",
@@ -1044,15 +894,7 @@
         "batch-processing"
       ],
       "category": "data",
-      "strict": true,
-      "commands": [
-        "./commands/data-driven-feature.md",
-        "./commands/data-pipeline.md"
-      ],
-      "agents": [
-        "./agents/data-engineer.md",
-        "./agents/backend-architect.md"
-      ]
+      "strict": true
     },
     {
       "name": "incident-response",
@@ -1073,15 +915,7 @@
         "troubleshooting"
       ],
       "category": "operations",
-      "strict": true,
-      "commands": [
-        "./commands/incident-response.md",
-        "./commands/smart-fix.md"
-      ],
-      "agents": [
-        "./agents/incident-responder.md",
-        "./agents/devops-troubleshooter.md"
-      ]
+      "strict": true
     },
     {
       "name": "error-diagnostics",
@@ -1102,16 +936,7 @@
         "debugging"
       ],
       "category": "operations",
-      "strict": true,
-      "commands": [
-        "./commands/error-trace.md",
-        "./commands/error-analysis.md",
-        "./commands/smart-debug.md"
-      ],
-      "agents": [
-        "./agents/debugger.md",
-        "./agents/error-detective.md"
-      ]
+      "strict": true
     },
     {
       "name": "distributed-debugging",
@@ -1132,14 +957,7 @@
         "observability"
       ],
       "category": "operations",
-      "strict": true,
-      "commands": [
-        "./commands/debug-trace.md"
-      ],
-      "agents": [
-        "./agents/error-detective.md",
-        "./agents/devops-troubleshooter.md"
-      ]
+      "strict": true
     },
     {
       "name": "observability-monitoring",
@@ -1164,23 +982,7 @@
         "grafana"
       ],
       "category": "operations",
-      "strict": true,
-      "commands": [
-        "./commands/monitor-setup.md",
-        "./commands/slo-implement.md"
-      ],
-      "agents": [
-        "./agents/observability-engineer.md",
-        "./agents/performance-engineer.md",
-        "./agents/database-optimizer.md",
-        "./agents/network-engineer.md"
-      ],
-      "skills": [
-        "./skills/distributed-tracing",
-        "./skills/grafana-dashboards",
-        "./skills/prometheus-configuration",
-        "./skills/slo-implementation"
-      ]
+      "strict": true
     },
     {
       "name": "deployment-strategies",
@@ -1202,12 +1004,7 @@
         "blue-green"
       ],
       "category": "infrastructure",
-      "strict": true,
-      "commands": [],
-      "agents": [
-        "./agents/deployment-engineer.md",
-        "./agents/terraform-specialist.md"
-      ]
+      "strict": true
     },
     {
       "name": "deployment-validation",
@@ -1228,13 +1025,7 @@
         "deployment-safety"
       ],
       "category": "infrastructure",
-      "strict": true,
-      "commands": [
-        "./commands/config-validate.md"
-      ],
-      "agents": [
-        "./agents/cloud-architect.md"
-      ]
+      "strict": true
     },
     {
       "name": "kubernetes-operations",
@@ -1257,17 +1048,7 @@
         "gitops"
       ],
       "category": "infrastructure",
-      "strict": true,
-      "commands": [],
-      "agents": [
-        "./agents/kubernetes-architect.md"
-      ],
-      "skills": [
-        "./skills/gitops-workflow",
-        "./skills/helm-chart-scaffolding",
-        "./skills/k8s-manifest-generator",
-        "./skills/k8s-security-policies"
-      ]
+      "strict": true
     },
     {
       "name": "cloud-infrastructure",
@@ -1291,22 +1072,7 @@
         "infrastructure"
       ],
       "category": "infrastructure",
-      "strict": true,
-      "commands": [],
-      "agents": [
-        "./agents/cloud-architect.md",
-        "./agents/kubernetes-architect.md",
-        "./agents/hybrid-cloud-architect.md",
-        "./agents/terraform-specialist.md",
-        "./agents/network-engineer.md",
-        "./agents/deployment-engineer.md"
-      ],
-      "skills": [
-        "./skills/cost-optimization",
-        "./skills/hybrid-cloud-networking",
-        "./skills/multi-cloud-architecture",
-        "./skills/terraform-module-library"
-      ]
+      "strict": true
     },
     {
       "name": "cicd-automation",
@@ -1328,23 +1094,7 @@
         "gitlab-ci"
       ],
       "category": "infrastructure",
-      "strict": true,
-      "commands": [
-        "./commands/workflow-automate.md"
-      ],
-      "agents": [
-        "./agents/deployment-engineer.md",
-        "./agents/devops-troubleshooter.md",
-        "./agents/kubernetes-architect.md",
-        "./agents/cloud-architect.md",
-        "./agents/terraform-specialist.md"
-      ],
-      "skills": [
-        "./skills/deployment-pipeline-design",
-        "./skills/github-actions-templates",
-        "./skills/gitlab-ci-patterns",
-        "./skills/secrets-management"
-      ]
+      "strict": true
     },
     {
       "name": "application-performance",
@@ -1365,15 +1115,7 @@
         "core-web-vitals"
       ],
       "category": "performance",
-      "strict": true,
-      "commands": [
-        "./commands/performance-optimization.md"
-      ],
-      "agents": [
-        "./agents/performance-engineer.md",
-        "./agents/frontend-developer.md",
-        "./agents/observability-engineer.md"
-      ]
+      "strict": true
     },
     {
       "name": "database-cloud-optimization",
@@ -1394,16 +1136,7 @@
         "scalability"
       ],
       "category": "performance",
-      "strict": true,
-      "commands": [
-        "./commands/cost-optimize.md"
-      ],
-      "agents": [
-        "./agents/database-optimizer.md",
-        "./agents/database-architect.md",
-        "./agents/backend-architect.md",
-        "./agents/cloud-architect.md"
-      ]
+      "strict": true
     },
     {
       "name": "comprehensive-review",
@@ -1425,16 +1158,7 @@
         "best-practices"
       ],
       "category": "quality",
-      "strict": true,
-      "commands": [
-        "./commands/full-review.md",
-        "./commands/pr-enhance.md"
-      ],
-      "agents": [
-        "./agents/code-reviewer.md",
-        "./agents/architect-review.md",
-        "./agents/security-auditor.md"
-      ]
+      "strict": true
     },
     {
       "name": "performance-testing-review",
@@ -1454,15 +1178,7 @@
         "quality-analysis"
       ],
       "category": "quality",
-      "strict": true,
-      "commands": [
-        "./commands/ai-review.md",
-        "./commands/multi-agent-review.md"
-      ],
-      "agents": [
-        "./agents/performance-engineer.md",
-        "./agents/test-automator.md"
-      ]
+      "strict": true
     },
     {
       "name": "framework-migration",
@@ -1484,22 +1200,7 @@
         "react"
       ],
       "category": "modernization",
-      "strict": true,
-      "commands": [
-        "./commands/legacy-modernize.md",
-        "./commands/code-migrate.md",
-        "./commands/deps-upgrade.md"
-      ],
-      "agents": [
-        "./agents/legacy-modernizer.md",
-        "./agents/architect-review.md"
-      ],
-      "skills": [
-        "./skills/angular-migration",
-        "./skills/database-migration",
-        "./skills/dependency-upgrade",
-        "./skills/react-modernization"
-      ]
+      "strict": true
     },
     {
       "name": "codebase-cleanup",
@@ -1520,16 +1221,7 @@
         "dependencies"
       ],
       "category": "modernization",
-      "strict": true,
-      "commands": [
-        "./commands/deps-audit.md",
-        "./commands/tech-debt.md",
-        "./commands/refactor-clean.md"
-      ],
-      "agents": [
-        "./agents/test-automator.md",
-        "./agents/code-reviewer.md"
-      ]
+      "strict": true
     },
     {
       "name": "database-design",
@@ -1550,15 +1242,7 @@
         "data-modeling"
       ],
       "category": "database",
-      "strict": true,
-      "commands": [],
-      "agents": [
-        "./agents/database-architect.md",
-        "./agents/sql-pro.md"
-      ],
-      "skills": [
-        "./skills/postgresql"
-      ]
+      "strict": true
     },
     {
       "name": "database-migrations",
@@ -1580,15 +1264,7 @@
         "mongodb"
       ],
       "category": "database",
-      "strict": true,
-      "commands": [
-        "./commands/sql-migrations.md",
-        "./commands/migration-observability.md"
-      ],
-      "agents": [
-        "./agents/database-optimizer.md",
-        "./agents/database-admin.md"
-      ]
+      "strict": true
     },
     {
       "name": "security-scanning",
@@ -1610,18 +1286,7 @@
         "devsecops"
       ],
       "category": "security",
-      "strict": true,
-      "commands": [
-        "./commands/security-hardening.md",
-        "./commands/security-sast.md",
-        "./commands/security-dependencies.md"
-      ],
-      "agents": [
-        "./agents/security-auditor.md"
-      ],
-      "skills": [
-        "./skills/sast-configuration"
-      ]
+      "strict": true
     },
     {
       "name": "security-compliance",
@@ -1644,13 +1309,7 @@
         "regulatory"
       ],
       "category": "security",
-      "strict": true,
-      "commands": [
-        "./commands/compliance-check.md"
-      ],
-      "agents": [
-        "./agents/security-auditor.md"
-      ]
+      "strict": true
     },
     {
       "name": "backend-api-security",
@@ -1672,12 +1331,7 @@
         "oauth"
       ],
       "category": "security",
-      "strict": true,
-      "commands": [],
-      "agents": [
-        "./agents/backend-security-coder.md",
-        "./agents/backend-architect.md"
-      ]
+      "strict": true
     },
     {
       "name": "frontend-mobile-security",
@@ -1699,15 +1353,7 @@
         "csp"
       ],
       "category": "security",
-      "strict": true,
-      "commands": [
-        "./commands/xss-scan.md"
-      ],
-      "agents": [
-        "./agents/frontend-security-coder.md",
-        "./agents/mobile-security-coder.md",
-        "./agents/frontend-developer.md"
-      ]
+      "strict": true
     },
     {
       "name": "data-validation-suite",
@@ -1729,11 +1375,7 @@
         "jsonschema"
       ],
       "category": "data",
-      "strict": true,
-      "commands": [],
-      "agents": [
-        "./agents/backend-security-coder.md"
-      ]
+      "strict": true
     },
     {
       "name": "api-scaffolding",
@@ -1756,17 +1398,7 @@
         "express"
       ],
       "category": "api",
-      "strict": true,
-      "commands": [],
-      "agents": [
-        "./agents/backend-architect.md",
-        "./agents/graphql-architect.md",
-        "./agents/fastapi-pro.md",
-        "./agents/django-pro.md"
-      ],
-      "skills": [
-        "./skills/fastapi-templates"
-      ]
+      "strict": true
     },
     {
       "name": "api-testing-observability",
@@ -1788,13 +1420,7 @@
         "observability"
       ],
       "category": "api",
-      "strict": true,
-      "commands": [
-        "./commands/api-mock.md"
-      ],
-      "agents": [
-        "./agents/api-documenter.md"
-      ]
+      "strict": true
     },
     {
       "name": "seo-content-creation",
@@ -1815,13 +1441,7 @@
         "content-audit"
       ],
       "category": "marketing",
-      "strict": true,
-      "commands": [],
-      "agents": [
-        "./agents/seo-content-writer.md",
-        "./agents/seo-content-planner.md",
-        "./agents/seo-content-auditor.md"
-      ]
+      "strict": true
     },
     {
       "name": "seo-technical-optimization",
@@ -1843,14 +1463,7 @@
         "snippets"
       ],
       "category": "marketing",
-      "strict": true,
-      "commands": [],
-      "agents": [
-        "./agents/seo-meta-optimizer.md",
-        "./agents/seo-keyword-strategist.md",
-        "./agents/seo-structure-architect.md",
-        "./agents/seo-snippet-hunter.md"
-      ]
+      "strict": true
     },
     {
       "name": "seo-analysis-monitoring",
@@ -1872,13 +1485,7 @@
         "monitoring"
       ],
       "category": "marketing",
-      "strict": true,
-      "commands": [],
-      "agents": [
-        "./agents/seo-content-refresher.md",
-        "./agents/seo-cannibalization-detector.md",
-        "./agents/seo-authority-builder.md"
-      ]
+      "strict": true
     },
     {
       "name": "documentation-generation",
@@ -1901,17 +1508,7 @@
         "mermaid"
       ],
       "category": "documentation",
-      "strict": true,
-      "commands": [
-        "./commands/doc-generate.md"
-      ],
-      "agents": [
-        "./agents/docs-architect.md",
-        "./agents/api-documenter.md",
-        "./agents/mermaid-expert.md",
-        "./agents/tutorial-engineer.md",
-        "./agents/reference-builder.md"
-      ]
+      "strict": true
     },
     {
       "name": "multi-platform-apps",
@@ -1934,18 +1531,7 @@
         "flutter"
       ],
       "category": "development",
-      "strict": true,
-      "commands": [
-        "./commands/multi-platform.md"
-      ],
-      "agents": [
-        "./agents/mobile-developer.md",
-        "./agents/flutter-expert.md",
-        "./agents/ios-developer.md",
-        "./agents/frontend-developer.md",
-        "./agents/backend-architect.md",
-        "./agents/ui-ux-designer.md"
-      ]
+      "strict": true
     },
     {
       "name": "business-analytics",
@@ -1968,11 +1554,7 @@
         "bi"
       ],
       "category": "business",
-      "strict": true,
-      "commands": [],
-      "agents": [
-        "./agents/business-analyst.md"
-      ]
+      "strict": true
     },
     {
       "name": "hr-legal-compliance",
@@ -1996,12 +1578,7 @@
         "policies"
       ],
       "category": "business",
-      "strict": true,
-      "commands": [],
-      "agents": [
-        "./agents/hr-pro.md",
-        "./agents/legal-advisor.md"
-      ]
+      "strict": true
     },
     {
       "name": "customer-sales-automation",
@@ -2023,12 +1600,7 @@
         "automation"
       ],
       "category": "business",
-      "strict": true,
-      "commands": [],
-      "agents": [
-        "./agents/customer-support.md",
-        "./agents/sales-automator.md"
-      ]
+      "strict": true
     },
     {
       "name": "content-marketing",
@@ -2049,12 +1621,7 @@
         "social-media"
       ],
       "category": "marketing",
-      "strict": true,
-      "commands": [],
-      "agents": [
-        "./agents/content-marketer.md",
-        "./agents/search-specialist.md"
-      ]
+      "strict": true
     },
     {
       "name": "blockchain-web3",
@@ -2078,17 +1645,7 @@
         "smart-contracts"
       ],
       "category": "blockchain",
-      "strict": true,
-      "commands": [],
-      "agents": [
-        "./agents/blockchain-developer.md"
-      ],
-      "skills": [
-        "./skills/defi-protocol-templates",
-        "./skills/nft-standards",
-        "./skills/solidity-security",
-        "./skills/web3-testing"
-      ]
+      "strict": true
     },
     {
       "name": "quantitative-trading",
@@ -2110,12 +1667,7 @@
         "risk-management"
       ],
       "category": "finance",
-      "strict": true,
-      "commands": [],
-      "agents": [
-        "./agents/quant-analyst.md",
-        "./agents/risk-manager.md"
-      ]
+      "strict": true
     },
     {
       "name": "payment-processing",
@@ -2139,17 +1691,7 @@
         "pci"
       ],
       "category": "payments",
-      "strict": true,
-      "commands": [],
-      "agents": [
-        "./agents/payment-integration.md"
-      ],
-      "skills": [
-        "./skills/billing-automation",
-        "./skills/paypal-integration",
-        "./skills/pci-compliance",
-        "./skills/stripe-integration"
-      ]
+      "strict": true
     },
     {
       "name": "game-development",
@@ -2172,12 +1714,7 @@
         "spigot"
       ],
       "category": "gaming",
-      "strict": true,
-      "commands": [],
-      "agents": [
-        "./agents/unity-developer.md",
-        "./agents/minecraft-bukkit-pro.md"
-      ]
+      "strict": true
     },
     {
       "name": "accessibility-compliance",
@@ -2199,13 +1736,7 @@
         "inclusive-design"
       ],
       "category": "accessibility",
-      "strict": true,
-      "commands": [
-        "./commands/accessibility-audit.md"
-      ],
-      "agents": [
-        "./agents/ui-visual-validator.md"
-      ]
+      "strict": true
     },
     {
       "name": "python-development",
@@ -2227,22 +1758,7 @@
         "backend"
       ],
       "category": "languages",
-      "strict": true,
-      "commands": [
-        "./commands/python-scaffold.md"
-      ],
-      "agents": [
-        "./agents/python-pro.md",
-        "./agents/django-pro.md",
-        "./agents/fastapi-pro.md"
-      ],
-      "skills": [
-        "./skills/async-python-patterns",
-        "./skills/python-testing-patterns",
-        "./skills/python-packaging",
-        "./skills/python-performance-optimization",
-        "./skills/uv-package-manager"
-      ]
+      "strict": true
     },
     {
       "name": "javascript-typescript",
@@ -2264,20 +1780,7 @@
         "react"
       ],
       "category": "languages",
-      "strict": true,
-      "commands": [
-        "./commands/typescript-scaffold.md"
-      ],
-      "agents": [
-        "./agents/javascript-pro.md",
-        "./agents/typescript-pro.md"
-      ],
-      "skills": [
-        "./skills/typescript-advanced-types",
-        "./skills/nodejs-backend-patterns",
-        "./skills/javascript-testing-patterns",
-        "./skills/modern-javascript-patterns"
-      ]
+      "strict": true
     },
     {
       "name": "systems-programming",
@@ -2300,16 +1803,7 @@
         "performance"
       ],
       "category": "languages",
-      "strict": true,
-      "commands": [
-        "./commands/rust-project.md"
-      ],
-      "agents": [
-        "./agents/rust-pro.md",
-        "./agents/golang-pro.md",
-        "./agents/c-pro.md",
-        "./agents/cpp-pro.md"
-      ]
+      "strict": true
     },
     {
       "name": "jvm-languages",
@@ -2332,13 +1826,7 @@
         "dotnet"
       ],
       "category": "languages",
-      "strict": true,
-      "commands": [],
-      "agents": [
-        "./agents/java-pro.md",
-        "./agents/scala-pro.md",
-        "./agents/csharp-pro.md"
-      ]
+      "strict": true
     },
     {
       "name": "web-scripting",
@@ -2360,12 +1848,7 @@
         "web-scripting"
       ],
       "category": "languages",
-      "strict": true,
-      "commands": [],
-      "agents": [
-        "./agents/php-pro.md",
-        "./agents/ruby-pro.md"
-      ]
+      "strict": true
     },
     {
       "name": "functional-programming",
@@ -2387,11 +1870,7 @@
         "distributed"
       ],
       "category": "languages",
-      "strict": true,
-      "commands": [],
-      "agents": [
-        "./agents/elixir-pro.md"
-      ]
+      "strict": true
     },
     {
       "name": "julia-development",
@@ -2414,12 +1893,7 @@
         "multiple-dispatch"
       ],
       "category": "languages",
-      "strict": true,
-      "commands": [],
-      "agents": [
-        "./agents/julia-pro.md"
-      ],
-      "skills": []
+      "strict": true
     },
     {
       "name": "arm-cortex-microcontrollers",
@@ -2443,11 +1917,7 @@
         "stm32"
       ],
       "category": "languages",
-      "strict": true,
-      "commands": [],
-      "agents": [
-        "./agents/arm-cortex-expert.md"
-      ]
+      "strict": true
     },
     {
       "name": "shell-scripting",
@@ -2471,17 +1941,7 @@
         "testing"
       ],
       "category": "languages",
-      "strict": true,
-      "commands": [],
-      "agents": [
-        "./agents/bash-pro.md",
-        "./agents/posix-shell-pro.md"
-      ],
-      "skills": [
-        "./skills/bash-defensive-patterns",
-        "./skills/shellcheck-configuration",
-        "./skills/bats-testing-patterns"
-      ]
+      "strict": true
     },
     {
       "name": "developer-essentials",
@@ -2506,19 +1966,7 @@
         "essential"
       ],
       "category": "development",
-      "strict": true,
-      "commands": [],
-      "agents": [],
-      "skills": [
-        "./skills/git-advanced-workflows",
-        "./skills/sql-optimization-patterns",
-        "./skills/error-handling-patterns",
-        "./skills/code-review-excellence",
-        "./skills/e2e-testing-patterns",
-        "./skills/auth-implementation-patterns",
-        "./skills/debugging-strategies",
-        "./skills/monorepo-management"
-      ]
+      "strict": true
     }
   ]
 }
