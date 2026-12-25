@@ -6,6 +6,15 @@
 
 Multiplayer networking is the hardest layer in game dev. The mistakes are subtle. The debugging is brutal. The user-visible failures (rubber-banding, desync, hit detection feeling wrong) often look identical despite having different root causes. This plugin encodes the canonical network patterns so the agent reasons about latency, packet loss, and authority correctly rather than picking the simplest approach.
 
+## Install
+
+```
+/plugin marketplace add HermeticOrmus/claude-code-game-development
+/plugin install multiplayer-networking@claude-code-game-development
+```
+
+Or from a checkout: `./setup.sh --only multiplayer-networking`.
+
 ## Contents
 
 ### Agents

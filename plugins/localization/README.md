@@ -8,6 +8,15 @@ Localization plugin for LibreGameDev. Covers Godot TranslationServer, gettext PO
 - **localize**: Command for string extraction, PO file generation, localization testing, and shipping
 - **localization-patterns**: Skill library with tr() usage, PO file structure, font fallback, RTL layout, and pseudo-localization
 
+## Install
+
+```
+/plugin marketplace add HermeticOrmus/claude-code-game-development
+/plugin install localization@claude-code-game-development
+```
+
+Or from a checkout: `./setup.sh --only localization`.
+
 ## Localization Readiness Checklist
 
 Before first translator handoff:

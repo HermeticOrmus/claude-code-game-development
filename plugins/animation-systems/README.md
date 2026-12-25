@@ -6,6 +6,15 @@ Animation plugin for LibreGameDev. Covers skeletal animation, blend trees, state
 
 Runtime animation logic: how animations are blended, transitioned, and driven by gameplay code. Does not cover DCC tooling (Blender rigging, Maya skinning) or asset compression pipelines (covered by asset-pipelines plugin).
 
+## Install
+
+```
+/plugin marketplace add HermeticOrmus/claude-code-game-development
+/plugin install animation-systems@claude-code-game-development
+```
+
+Or from a checkout: `./setup.sh --only animation-systems`.
+
 ## Engine Coverage
 
 | Feature | Godot 4 | Unity | Unreal 5 |

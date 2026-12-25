@@ -13,6 +13,15 @@ Procedural generation plugin for LibreGameDev. Covers noise functions (Simplex, 
 | WFC | Tile-constrained maps | Custom | When tile adjacency rules matter |
 | Voronoi | Cell patterns | FastNoiseLite TYPE_CELLULAR | Cracked rock, territory maps |
 
+## Install
+
+```
+/plugin marketplace add HermeticOrmus/claude-code-game-development
+/plugin install procedural-generation@claude-code-game-development
+```
+
+Or from a checkout: `./setup.sh --only procedural-generation`.
+
 ## Components
 
 - **procgen-engineer**: Agent with expertise in noise mathematics, dungeon algorithms, WFC, seeded randomness, authored intent vs procedural balance

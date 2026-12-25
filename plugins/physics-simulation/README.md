@@ -12,6 +12,15 @@ Physics plugin for LibreGameDev. Covers Godot PhysicsServer3D, collision layers,
 | AnimatableBody3D | Code-driven | Affects RigidBody | Moving platforms |
 | Area3D | Optional | Overlap only | Triggers, sensors, zones |
 
+## Install
+
+```
+/plugin marketplace add HermeticOrmus/claude-code-game-development
+/plugin install physics-simulation@claude-code-game-development
+```
+
+Or from a checkout: `./setup.sh --only physics-simulation`.
+
 ## Components
 
 - **physics-engineer**: Agent with expertise in Godot physics bodies, collision layers, CCD, joints, and PhysicsServer3D direct API

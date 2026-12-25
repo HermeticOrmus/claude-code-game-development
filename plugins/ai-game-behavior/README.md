@@ -6,6 +6,15 @@ Game AI plugin for LibreGameDev. Covers NPC intelligence architecture: behavior 
 
 This plugin handles the decision-making layer of NPC agents - the logic between "what the NPC perceives" and "what the NPC does." It does not cover animation, physics, or networking.
 
+## Install
+
+```
+/plugin marketplace add HermeticOrmus/claude-code-game-development
+/plugin install ai-game-behavior@claude-code-game-development
+```
+
+Or from a checkout: `./setup.sh --only ai-game-behavior`.
+
 ## Architecture Decision Guide
 
 | NPC Complexity | States/Behaviors | Recommended Architecture |
