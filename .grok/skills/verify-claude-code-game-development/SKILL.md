@@ -5,7 +5,7 @@ description: Install the claude-code-game-development plugin pack the way a user
 
 # Verify claude-code-game-development
 
-claude-code-game-development is a plugin library, not a running app: 87 plugins under `plugins/`, published as the `claude-code-game-development` marketplace. Its user surface is the install. A user adds this repo as a plugin marketplace in Claude Code or Grok Build, installs plugins from it (or runs `./setup.sh` from a clone), and then uses the skills, commands, agents and hooks those plugins bring. This skill drives that path in throwaway configs, so a proof never touches your own Claude Code config or Grok home.
+claude-code-game-development is a plugin library, not a running app: 88 plugins under `plugins/`, published as the `claude-code-game-development` marketplace. Its user surface is the install. A user adds this repo as a plugin marketplace in Claude Code or Grok Build, installs plugins from it (or runs `./setup.sh` from a clone), and then uses the skills, commands, agents and hooks those plugins bring. This skill drives that path in throwaway configs, so a proof never touches your own Claude Code config or Grok home.
 
 Helper (executable, bash; needs `claude`, `grok`, `jq` and `git`): `.grok/skills/verify-claude-code-game-development/bin/control-claude-code-game-development`
 
