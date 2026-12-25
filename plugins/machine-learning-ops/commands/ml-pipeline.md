@@ -1,3 +1,8 @@
+---
+description: Orchestrate specialized agents to build a production ML pipeline from data analysis through training, deployment, and monitoring
+argument-hint: "<ML pipeline requirements>"
+---
+
 # Machine Learning Pipeline - Multi-Agent MLOps Orchestration
 
 Design and implement a complete ML pipeline for: $ARGUMENTS

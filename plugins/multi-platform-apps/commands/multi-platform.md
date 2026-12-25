@@ -1,3 +1,8 @@
+---
+description: Orchestrate cross-platform feature development across web, mobile, and desktop with API-first architecture
+argument-hint: "<feature to build> [--platforms web,ios,android,desktop] [--api-first] [--shared-code] [--design-system] [--testing-strategy]"
+---
+
 # Multi-Platform Feature Development Workflow
 
 Build and deploy the same feature consistently across web, mobile, and desktop platforms using API-first architecture and parallel implementation strategies.
