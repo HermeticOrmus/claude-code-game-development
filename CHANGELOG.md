@@ -4,6 +4,11 @@ All notable changes to this repository are documented here. The format follows [
 
 ## [Unreleased]
 
+### Added
+
+- The `web-game-development` plugin for Phaser 3 and Three.js: the agent `web-game-engineer`, the command `/web-game` and the skill `web-game-development`, listed in the marketplace with category `gaming`. Its content comes from `docs/08-game-engines/phaser-integration.md` and `docs/08-game-engines/three-js-games.md`, and the skill links both chapters on GitHub. The pack now holds 88 plugins, 23 of them for games, with 169 agents, 91 commands and 82 skills ([#20](https://github.com/HermeticOrmus/claude-code-game-development/pull/20), closes #8).
+- The Pong example at [`examples/01-simple-games/pong/`](examples/01-simple-games/pong/): one `index.html` of 475 lines that opens in a browser with no build step, a `README.md` on its architecture, and a `PROMPTS.md` with the four prompts of `docs/01-getting-started/first-game-in-10-minutes.md` that built it. The README links the folder and says that `examples/` holds one game so far ([#21](https://github.com/HermeticOrmus/claude-code-game-development/pull/21)).
+
 ### Changed
 
 - 20 of the 21 plugin READMEs had no install line. Each now has an `## Install` section with `/plugin marketplace add HermeticOrmus/claude-code-game-development`, `/plugin install <plugin>@claude-code-game-development`, and `./setup.sh --only <plugin>` for a checkout ([#14](https://github.com/HermeticOrmus/claude-code-game-development/pull/14)).
