@@ -520,7 +520,7 @@ public class ObjectPool<T> where T : Component
 
 ## Cross-references
 
-- See `docs/08-game-engines/` for cross-engine comparison
-- See `docs/09-advanced-patterns/` for ECS, data-oriented design patterns
-- See `docs/10-performance-optimization/` for profiling and Unity Profiler patterns
-- See `docs/12-deployment-distribution/` for build pipeline + platform-specific deployment
+- See `https://github.com/HermeticOrmus/claude-code-game-development/tree/main/docs/08-game-engines/` for cross-engine comparison
+- See `https://github.com/HermeticOrmus/claude-code-game-development/tree/main/docs/09-advanced-patterns/` for ECS, data-oriented design patterns
+- See `https://github.com/HermeticOrmus/claude-code-game-development/tree/main/docs/10-performance-optimization/` for profiling and Unity Profiler patterns
+- See `https://github.com/HermeticOrmus/claude-code-game-development/tree/main/docs/12-deployment-distribution/` for build pipeline + platform-specific deployment
