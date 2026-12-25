@@ -402,7 +402,7 @@ const INTERACTABLE: int = 1 << 5  # Layer 6: doors, levers, NPCs
 
 ## Cross-references
 
-- See `docs/02-core-game-concepts/` for game loop fundamentals
-- See `docs/03-graphics-rendering/` for shader and particle patterns
-- See `docs/06-networking-multiplayer/` for Godot's high-level multiplayer API
-- See `docs/10-performance-optimization/` for profiling and frame-budget patterns
+- See `https://github.com/HermeticOrmus/claude-code-game-development/tree/main/docs/02-core-game-concepts/` for game loop fundamentals
+- See `https://github.com/HermeticOrmus/claude-code-game-development/tree/main/docs/03-graphics-rendering/` for shader and particle patterns
+- See `https://github.com/HermeticOrmus/claude-code-game-development/tree/main/docs/06-networking-multiplayer/` for Godot's high-level multiplayer API
+- See `https://github.com/HermeticOrmus/claude-code-game-development/tree/main/docs/10-performance-optimization/` for profiling and frame-budget patterns

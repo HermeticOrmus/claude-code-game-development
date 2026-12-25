@@ -406,7 +406,7 @@ func _on_connected() -> void:
 
 ## Cross-references
 
-- See `docs/06-networking-multiplayer/` for full reference manual: rollback, lockstep, prediction patterns
-- See `docs/09-advanced-patterns/` for replication graph patterns
-- See `docs/12-deployment-distribution/` for dedicated server hosting + matchmaking deployment
+- See `https://github.com/HermeticOrmus/claude-code-game-development/tree/main/docs/06-networking-multiplayer/` for full reference manual: rollback, lockstep, prediction patterns
+- See `https://github.com/HermeticOrmus/claude-code-game-development/tree/main/docs/09-advanced-patterns/` for replication graph patterns
+- See `https://github.com/HermeticOrmus/claude-code-game-development/tree/main/docs/12-deployment-distribution/` for dedicated server hosting + matchmaking deployment
 - See `monetization-ethics` plugin for ethical considerations in match-quality matchmaking
