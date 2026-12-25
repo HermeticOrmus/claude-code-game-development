@@ -16,7 +16,6 @@ The game loop is the heartbeat of every game ever made. It's the fundamental str
 10. [Performance Implications](#performance-implications)
 11. [Common Timing Bugs](#common-timing-bugs)
 12. [Integration with Game State](#integration-with-game-state)
-13. [Complete Working Examples](#complete-working-examples)
 
 ## What is a Game Loop?
 

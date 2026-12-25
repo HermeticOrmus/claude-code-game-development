@@ -609,4 +609,4 @@ Happy coding and happy game making!
 **Additional Resources**:
 - [Documentation Writing Guide](docs/01-getting-started/README.md)
 - [Code Examples Best Practices](docs/02-core-game-concepts/README.md)
-- [Prompt Engineering Guide](prompts/README.md)
+- [Prompt Engineering Guide](docs/01-getting-started/prompt-engineering-for-games.md)
