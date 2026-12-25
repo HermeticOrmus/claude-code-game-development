@@ -14,7 +14,7 @@
 
 ## What you get
 
-88 Claude Code plugins, 23 of them for game development (Godot, Unity, Unreal, shaders, audio, multiplayer and more), with 169 agents, 91 commands and 82 skills, and an 80-chapter manual in [`docs/`](docs/).
+88 Claude Code plugins, 23 of them for game development (Godot, Unity, Unreal, shaders, audio, multiplayer and more), with 169 agents, 91 commands and 82 skills, and a 67-chapter manual in [`docs/`](docs/).
 
 ```
 /plugin marketplace add HermeticOrmus/claude-code-game-development
