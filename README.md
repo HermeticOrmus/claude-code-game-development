@@ -5,10 +5,6 @@
 <h1 align="center">Claude Code Game Dev</h1>
 
 <p align="center">
-  <em>Game development for Claude Code — 87 installable plugins (22 for games), an 80-chapter game dev manual, and a meta-prompting toolkit</em>
-</p>
-
-<p align="center">
   <a href="https://github.com/HermeticOrmus/claude-code-game-development/stargazers"><img src="https://img.shields.io/github/stars/HermeticOrmus/claude-code-game-development?style=flat-square&color=aa8142" alt="Stars" /></a>
   <a href="https://github.com/HermeticOrmus/claude-code-game-development/blob/main/LICENSE"><img src="https://img.shields.io/github/license/HermeticOrmus/claude-code-game-development?style=flat-square&color=aa8142" alt="License" /></a>
   <a href="https://github.com/HermeticOrmus/claude-code-game-development/commits"><img src="https://img.shields.io/github/last-commit/HermeticOrmus/claude-code-game-development?style=flat-square&color=aa8142" alt="Last Commit" /></a>
@@ -16,33 +12,28 @@
   <img src="https://img.shields.io/badge/Claude Code-aa8142?style=flat-square&logo=anthropic&logoColor=white" alt="Claude Code" />
 </p>
 
+## What you get
+
+87 Claude Code plugins, 22 of them for game development (Godot, Unity, Unreal, shaders, audio, multiplayer and more), with 168 agents, 90 commands and 81 skills, and an 80-chapter manual in [`docs/`](docs/).
+
+```
+/plugin marketplace add HermeticOrmus/claude-code-game-development
+/plugin install godot-development@claude-code-game-development
+```
+
+Any plugin of the [Game Plugins](#game-plugins) tables installs the same way.
+
+The plugin `godot-development` gives the agent `godot-engineer`, the command `/godot` with the actions `scene`, `script`, `extend` and `test`, and the skill `godot-development`. For example:
+
+```
+/godot scene "third-person character with movement, health, and weapon"
+```
+
+The `scene` action designs the scene structure and node hierarchy. It returns a Node tree diagram, recommended node types, and `@export` and `@onready` declarations.
+
+---
+
 > **v2.0.0:** the plugin marketplace is now named `claude-code-game-development` and ships 20 game plugins from [LibreGameDev](https://github.com/HermeticOrmus/LibreGameDev-Claude-Code) plus optional hooks: Godot, Unity, Unreal, rendering, AI, netcode, playtesting, shipping. Upgrading from 1.x? Read [Migrating from 1.x](#migrating-from-1x).
-
----
-```
-  ██████╗██╗      █████╗ ██╗   ██╗██████╗ ███████╗     ██████╗ ██████╗ ██████╗ ███████╗
- ██╔════╝██║     ██╔══██╗██║   ██║██╔══██╗██╔════╝    ██╔════╝██╔═══██╗██╔══██╗██╔════╝
- ██║     ██║     ███████║██║   ██║██║  ██║█████╗      ██║     ██║   ██║██║  ██║█████╗
- ██║     ██║     ██╔══██║██║   ██║██║  ██║██╔══╝      ██║     ██║   ██║██║  ██║██╔══╝
- ╚██████╗███████╗██║  ██║╚██████╔╝██████╔╝███████╗    ╚██████╗╚██████╔╝██████╔╝███████╗
-  ╚═════╝╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚═════╝ ╚══════╝     ╚═════╝ ╚═════╝ ╚═════╝ ╚══════╝
-
-  ██████╗  █████╗ ███╗   ███╗███████╗    ██████╗ ███████╗██╗   ██╗
- ██╔════╝ ██╔══██╗████╗ ████║██╔════╝    ██╔══██╗██╔════╝██║   ██║
- ██║  ███╗███████║██╔████╔██║█████╗      ██║  ██║█████╗  ██║   ██║
- ██║   ██║██╔══██║██║╚██╔╝██║██╔══╝      ██║  ██║██╔══╝  ╚██╗ ██╔╝
- ╚██████╔╝██║  ██║██║ ╚═╝ ██║███████╗    ██████╔╝███████╗ ╚████╔╝
-  ╚═════╝ ╚═╝  ╚═╝╚═╝     ╚═╝╚══════╝    ╚═════╝ ╚══════╝  ╚═══╝
-```
-
-### Build Complete Games Using AI-Assisted Development
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![Documentation](https://img.shields.io/badge/docs-comprehensive-blue.svg)](#documentation)
-[![Plugins](https://img.shields.io/badge/plugins-87-orange.svg)](#game-plugins)
-
----
 
 ## Table of Contents
 
@@ -62,6 +53,31 @@
 - [Community](#community)
 - [FAQ](#faq)
 - [License](#license)
+
+---
+
+### Build Complete Games Using AI-Assisted Development
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Documentation](https://img.shields.io/badge/docs-comprehensive-blue.svg)](#documentation)
+[![Plugins](https://img.shields.io/badge/plugins-87-orange.svg)](#game-plugins)
+
+```
+  ██████╗██╗      █████╗ ██╗   ██╗██████╗ ███████╗     ██████╗ ██████╗ ██████╗ ███████╗
+ ██╔════╝██║     ██╔══██╗██║   ██║██╔══██╗██╔════╝    ██╔════╝██╔═══██╗██╔══██╗██╔════╝
+ ██║     ██║     ███████║██║   ██║██║  ██║█████╗      ██║     ██║   ██║██║  ██║█████╗
+ ██║     ██║     ██╔══██║██║   ██║██║  ██║██╔══╝      ██║     ██║   ██║██║  ██║██╔══╝
+ ╚██████╗███████╗██║  ██║╚██████╔╝██████╔╝███████╗    ╚██████╗╚██████╔╝██████╔╝███████╗
+  ╚═════╝╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚═════╝ ╚══════╝     ╚═════╝ ╚═════╝ ╚═════╝ ╚══════╝
+
+  ██████╗  █████╗ ███╗   ███╗███████╗    ██████╗ ███████╗██╗   ██╗
+ ██╔════╝ ██╔══██╗████╗ ████║██╔════╝    ██╔══██╗██╔════╝██║   ██║
+ ██║  ███╗███████║██╔████╔██║█████╗      ██║  ██║█████╗  ██║   ██║
+ ██║   ██║██╔══██║██║╚██╔╝██║██╔══╝      ██║  ██║██╔══╝  ╚██╗ ██╔╝
+ ╚██████╔╝██║  ██║██║ ╚═╝ ██║███████╗    ██████╔╝███████╗ ╚████╔╝
+  ╚═════╝ ╚═╝  ╚═╝╚═╝     ╚═╝╚══════╝    ╚═════╝ ╚══════╝  ╚═══╝
+```
 
 ---
 
@@ -1324,7 +1340,7 @@ Ready to start building games with Claude Code?
 
 ---
 
-[⬆ Back to Top](#claude-code-game-development)
+[⬆ Back to Top](#what-you-get)
 
 ---
 
