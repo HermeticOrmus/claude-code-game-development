@@ -71,5 +71,5 @@ Removes `scratch/` (the clean configs and any PR clone) from every run, and noth
 ## Helpers
 
 - `bin/control-claude-code-game-development`: the commands above. `--help` prints them.
-- `scripts/check.sh` (repo root): the one check command CI runs on every pull request and on push to `main`.
+- `scripts/check.sh` (repo root): the one check command, run locally before a merge.
 - `scripts/check.sh` also fails when any installed plugin reports load errors, the same test `run` makes through `load_errors`.
