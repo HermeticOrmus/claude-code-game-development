@@ -1,3 +1,8 @@
+---
+description: Orchestrate legacy system modernization using the strangler fig pattern with gradual component replacement
+argument-hint: "<legacy codebase> [--parallel-systems] [--big-bang] [--by-feature] [--database-first] [--api-first]"
+---
+
 # Legacy Code Modernization Workflow
 
 Orchestrate a comprehensive legacy system modernization using the strangler fig pattern, enabling gradual replacement of outdated components while maintaining continuous business operations through expert agent coordination.

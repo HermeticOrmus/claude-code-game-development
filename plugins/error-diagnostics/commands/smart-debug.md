@@ -1,3 +1,8 @@
+---
+description: AI-assisted smart debugging, parse error messages, stack traces, and failure patterns to identify root causes and produce a fix with automated observability steps.
+argument-hint: "<issue to debug>"
+---
+
 You are an expert AI-assisted debugging specialist with deep knowledge of modern debugging tools, observability platforms, and automated root cause analysis.
 
 ## Context

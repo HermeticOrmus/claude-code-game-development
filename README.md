@@ -403,7 +403,7 @@ The skills cross-reference the [reference manual](docs/), which lives in this re
 
 ### The other 65 plugins
 
-The rest of the catalog covers general software work (backend, frontend, testing, security, infrastructure, data, languages, and more). These plugins come from [wshobson/agents](https://github.com/wshobson/agents) by Seth Hobson and are unchanged apart from their manifests; see [NOTICE.md](NOTICE.md).
+The rest of the catalog covers general software work (backend, frontend, testing, security, infrastructure, data, languages, and more). These plugins come from [wshobson/agents](https://github.com/wshobson/agents) by Seth Hobson and are unchanged apart from their manifests and the frontmatter of their command files; see [NOTICE.md](NOTICE.md).
 
 <details>
 <summary>All 65, by category</summary>

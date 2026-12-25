@@ -1,5 +1,6 @@
 ---
 description: Migration monitoring, CDC, and observability infrastructure
+argument-hint: "<migration observability requirements>"
 version: "1.0.0"
 tags: [database, cdc, debezium, kafka, prometheus, grafana, monitoring]
 tool_access: [Read, Write, Edit, Bash, WebFetch]
