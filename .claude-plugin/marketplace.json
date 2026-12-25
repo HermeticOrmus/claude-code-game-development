@@ -505,6 +505,29 @@
       "category": "gaming"
     },
     {
+      "name": "web-game-development",
+      "source": "./plugins/web-game-development",
+      "description": "Browser games with Phaser 3 and Three.js: Phaser scenes, Arcade and Matter.js physics, sprite animation, and Tiled tilemaps; Three.js scene setup, lighting, camera controls, a fixed timestep loop, and cannon-es physics.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Diego Bodart",
+        "url": "https://github.com/HermeticOrmus"
+      },
+      "homepage": "https://github.com/HermeticOrmus/claude-code-game-development",
+      "repository": "https://github.com/HermeticOrmus/claude-code-game-development",
+      "license": "MIT",
+      "keywords": [
+        "phaser",
+        "phaser3",
+        "threejs",
+        "html5-games",
+        "web-games",
+        "typescript",
+        "gamedev"
+      ],
+      "category": "gaming"
+    },
+    {
       "name": "code-documentation",
       "source": "./plugins/code-documentation",
       "description": "Documentation generation, code explanation, and technical writing with automated doc generation and tutorial creation",

@@ -5,7 +5,7 @@
 <h1 align="center">Claude Code Game Dev</h1>
 
 <p align="center">
-  <em>Game development for Claude Code — 87 installable plugins (22 for games), an 80-chapter game dev manual, and a meta-prompting toolkit</em>
+  <em>Game development for Claude Code — 88 installable plugins (23 for games), an 80-chapter game dev manual, and a meta-prompting toolkit</em>
 </p>
 
 <p align="center">
@@ -40,7 +40,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Documentation](https://img.shields.io/badge/docs-comprehensive-blue.svg)](#documentation)
-[![Plugins](https://img.shields.io/badge/plugins-87-orange.svg)](#game-plugins)
+[![Plugins](https://img.shields.io/badge/plugins-88-orange.svg)](#game-plugins)
 
 ---
 
@@ -101,7 +101,7 @@ Traditional game development requires manually writing thousands of lines of cod
 
 Despite Claude Code's power, game developers face a learning curve understanding how to effectively use AI assistance for game development workflows. This repository solves that problem by providing:
 
-1. **Installable Claude Code Plugins**: 87 plugins, 22 of them for game development (Godot, Unity, Unreal, rendering, AI, netcode, playtesting, shipping)
+1. **Installable Claude Code Plugins**: 88 plugins, 23 of them for game development (Godot, Unity, Unreal, rendering, AI, netcode, playtesting, shipping)
 2. **Comprehensive Documentation**: 180,000+ words across 80 chapters covering every aspect of game development with Claude Code
 3. **Reusable Prompts**: exact Claude Code prompts throughout the docs, plus a meta-prompting framework in `tools/`
 4. **Production Patterns**: Advanced architectures used in real games
@@ -220,7 +220,7 @@ claude plugin install godot-development@claude-code-game-development
 
 Optional hooks (engine detection at session start, a confirmation prompt before touching secrets or signing keys): `/plugin install libre-gamedev-hooks@claude-code-game-development`.
 
-From a checkout, `./setup.sh --only godot-development,multiplayer-networking` installs a chosen set, `./setup.sh --list` lists all 87, and `./setup.sh` with no flags installs every one. It needs the `claude` CLI and `jq`. Restart Claude Code after installing.
+From a checkout, `./setup.sh --only godot-development,multiplayer-networking` installs a chosen set, `./setup.sh --list` lists all 88, and `./setup.sh` with no flags installs every one. It needs the `claude` CLI and `jq`. Restart Claude Code after installing.
 
 Used 1.x, when this marketplace was named `claude-code-workflows`? Read [Migrating from 1.x](#migrating-from-1x) first.
 
@@ -338,7 +338,7 @@ After your first game, explore:
 
 ## Game Plugins
 
-22 of the 87 plugins are for game development. 21 come from [LibreGameDev](https://github.com/HermeticOrmus/LibreGameDev-Claude-Code) and ship here at 2.0.0: 20 domain plugins, each with an agent, a slash command with focused actions, and a skill, plus an optional hooks plugin. The 22nd, `game-development`, comes from wshobson/agents. Install any of them with `/plugin install <plugin>@claude-code-game-development`.
+23 of the 88 plugins are for game development. 21 come from [LibreGameDev](https://github.com/HermeticOrmus/LibreGameDev-Claude-Code) and ship here at 2.0.0: 20 domain plugins, each with an agent, a slash command with focused actions, and a skill, plus an optional hooks plugin. `web-game-development` is built in this repo from the manual's Phaser and Three.js chapters and ships at 1.0.0. The 23rd, `game-development`, comes from wshobson/agents. Install any of them with `/plugin install <plugin>@claude-code-game-development`.
 
 ### Engines
 
@@ -347,6 +347,7 @@ After your first game, explore:
 | **godot-development** | `godot-engineer` | `/godot` | `godot-development` | Node tree and scene design, signals, resources, physics, animation, typed GDScript or C#, GDExtension, and GUT tests. |
 | **unity-development** | `unity-engineer` | `/unity` | `unity-development` | MonoBehaviour or DOTS architecture, URP and HDRP, Addressables, the Input System, ScriptableObjects, and idiomatic C#. |
 | **unreal-engine** | `unreal-developer` | `/unreal` | `unreal-patterns` | Gameplay Framework, Blueprint or C++, the Gameplay Ability System, Enhanced Input, replication, and Lumen and Nanite. |
+| **web-game-development** | `web-game-engineer` | `/web-game` | `web-game-development` | Phaser 3 scenes, Arcade and Matter.js physics, sprite animation, and Tiled tilemaps; Three.js scene setup, lighting, camera controls, a fixed timestep loop, and cannon-es physics. |
 
 ### Core systems
 
@@ -478,7 +479,7 @@ The rest of the catalog covers general software work (backend, frontend, testing
 
 </details>
 
-Across all 87 plugins: 168 agents, 90 commands, 81 skills, and 3 hooks. Some wshobson/agents agents appear in more than one plugin, so the agent count includes those copies.
+Across all 88 plugins: 169 agents, 91 commands, 82 skills, and 3 hooks. Some wshobson/agents agents appear in more than one plugin, so the agent count includes those copies.
 
 ---
 
@@ -519,7 +520,7 @@ This repository is organized for progressive learning and easy reference:
 
 ### `/plugins` and `/.claude-plugin` - Claude Code Plugins
 
-`.claude-plugin/marketplace.json` makes the repo the `claude-code-game-development` plugin marketplace. `plugins/` holds the 87 plugins it lists: the 21 game plugins from LibreGameDev and the 66 plugins from wshobson/agents. See [Game Plugins](#game-plugins). `setup.sh` installs them from a checkout.
+`.claude-plugin/marketplace.json` makes the repo the `claude-code-game-development` plugin marketplace. `plugins/` holds the 88 plugins it lists: the 21 game plugins from LibreGameDev, `web-game-development`, and the 66 plugins from wshobson/agents. See [Game Plugins](#game-plugins). `setup.sh` installs them from a checkout.
 
 ### `/docs` - Comprehensive Documentation (180,000+ words)
 
@@ -1312,7 +1313,7 @@ Ready to start building games with Claude Code?
 ---
 
 **Repository Statistics:**
-- 87 Claude Code plugins (22 for games): 168 agents, 90 commands, 81 skills, 3 hooks
+- 88 Claude Code plugins (23 for games): 169 agents, 91 commands, 82 skills, 3 hooks
 - 180,000+ words of documentation across 80 files
 - A meta-prompting framework in `tools/`
 - Comprehensive learning paths
