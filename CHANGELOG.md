@@ -2,6 +2,20 @@
 
 All notable changes to this repository are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+
+- 20 of the 21 plugin READMEs had no install line. Each now has an `## Install` section with `/plugin marketplace add HermeticOrmus/claude-code-game-development`, `/plugin install <plugin>@claude-code-game-development`, and `./setup.sh --only <plugin>` for a checkout ([#14](https://github.com/HermeticOrmus/claude-code-game-development/pull/14)).
+- `CONTRIBUTING.md`, `NOTICE.md` and the header of `scripts/check.sh` no longer point at `.github/workflows/check.yml`, which was removed, and the `verify-claude-code-game-development` skill no longer says that CI runs `scripts/check.sh`. `CONTRIBUTING.md` and the header of `scripts/check.sh` now say that there is no hosted CI, and `CONTRIBUTING.md` says to run `bash scripts/check.sh` before you open a pull request ([#15](https://github.com/HermeticOrmus/claude-code-game-development/pull/15)).
+- `.claude-plugin/marketplace.json` no longer lists `commands`, `agents`, and `skills` paths on its 66 `strict: true` entries. Claude Code reads those from each plugin folder, so `claude plugin validate .` stops printing 279 `pathsNotRead` lines. Every plugin installs the same components as before ([#17](https://github.com/HermeticOrmus/claude-code-game-development/pull/17)).
+
+### Fixed
+
+- The `godot-development`, `unity-development`, and `multiplayer-networking` skills pointed at the manual as `docs/NN-.../`, a path that an installed plugin does not have. The 11 references are now links to the same folders and files on GitHub ([#13](https://github.com/HermeticOrmus/claude-code-game-development/pull/13)).
+- Nine links that led to a file or a heading that does not exist, in `CONTRIBUTING.md`, `.github/CONTRIBUTING.md`, `docs/02-core-game-concepts/game-loops-and-timing.md`, `docs/02-core-game-concepts/state-management.md`, and `docs/13-case-studies/README.md`. The case study page now says that its four write-ups are not written yet ([#18](https://github.com/HermeticOrmus/claude-code-game-development/pull/18)).
+- The 67 derived command files that had no YAML frontmatter now have a `description`, and an `argument-hint` where the body uses `$ARGUMENTS`; their bodies are unchanged. The 67 warnings of `claude plugin validate` listed under Known warnings of 2.0.0 are gone, and `NOTICE.md` names the change ([#19](https://github.com/HermeticOrmus/claude-code-game-development/pull/19), closes #4).
+
 ## [2.1.0] - 2026-09-30
 
 ### Added
