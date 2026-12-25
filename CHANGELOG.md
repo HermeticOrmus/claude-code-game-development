@@ -7,7 +7,7 @@ All notable changes to this repository are documented here. The format follows [
 ### Changed
 
 - 20 of the 21 plugin READMEs had no install line. Each now has an `## Install` section with `/plugin marketplace add HermeticOrmus/claude-code-game-development`, `/plugin install <plugin>@claude-code-game-development`, and `./setup.sh --only <plugin>` for a checkout ([#14](https://github.com/HermeticOrmus/claude-code-game-development/pull/14)).
-- `CONTRIBUTING.md`, `NOTICE.md`, the header of `scripts/check.sh`, and the `verify-claude-code-game-development` skill no longer point at `.github/workflows/check.yml`, which was removed. They say that there is no hosted CI and that `bash scripts/check.sh` is the check to run before a pull request ([#15](https://github.com/HermeticOrmus/claude-code-game-development/pull/15)).
+- `CONTRIBUTING.md`, `NOTICE.md` and the header of `scripts/check.sh` no longer point at `.github/workflows/check.yml`, which was removed, and the `verify-claude-code-game-development` skill no longer says that CI runs `scripts/check.sh`. `CONTRIBUTING.md` and the header of `scripts/check.sh` now say that there is no hosted CI, and `CONTRIBUTING.md` says to run `bash scripts/check.sh` before you open a pull request ([#15](https://github.com/HermeticOrmus/claude-code-game-development/pull/15)).
 - `.claude-plugin/marketplace.json` no longer lists `commands`, `agents`, and `skills` paths on its 66 `strict: true` entries. Claude Code reads those from each plugin folder, so `claude plugin validate .` stops printing 279 `pathsNotRead` lines. Every plugin installs the same components as before ([#17](https://github.com/HermeticOrmus/claude-code-game-development/pull/17)).
 
 ### Fixed
