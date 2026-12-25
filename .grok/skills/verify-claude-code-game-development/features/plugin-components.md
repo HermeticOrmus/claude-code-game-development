@@ -29,4 +29,4 @@ Preconditions:
 - Claude Code lists a plugin's commands with its skills in `details`; there is no separate commands line.
 - Grok's `details` counts component folders, not individual skills.
 - An install that exits 0 can still carry load errors. Read `load_errors`, not only the install log.
-- With 87 plugins a full `run` makes two `details` calls per plugin, so it takes a while. `scripts/check.sh` checks load errors for the whole pack without the details.
+- With 88 plugins a full `run` makes two `details` calls per plugin, so it takes a while. `scripts/check.sh` checks load errors for the whole pack without the details.

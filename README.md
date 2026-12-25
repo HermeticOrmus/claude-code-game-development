@@ -118,7 +118,7 @@ Traditional game development requires manually writing thousands of lines of cod
 Despite Claude Code's power, game developers face a learning curve understanding how to effectively use AI assistance for game development workflows. This repository solves that problem by providing:
 
 1. **Installable Claude Code Plugins**: 88 plugins, 23 of them for game development (Godot, Unity, Unreal, rendering, AI, netcode, playtesting, shipping)
-2. **Comprehensive Documentation**: 180,000+ words across 80 chapters covering every aspect of game development with Claude Code
+2. **Comprehensive Documentation**: 180,000+ words across 80 files (67 chapters and 13 section index pages) covering every aspect of game development with Claude Code
 3. **Reusable Prompts**: exact Claude Code prompts throughout the docs, plus a meta-prompting framework in `tools/`
 4. **Production Patterns**: Advanced architectures used in real games
 5. **End-to-End Workflows**: From concept to deployment with AI assistance
