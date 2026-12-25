@@ -9,6 +9,15 @@ Game architecture plugin for LibreGameDev. Covers game loop patterns, ECS compos
 - Unity DOTS ECS documentation
 - EnTT ECS library documentation
 
+## Install
+
+```
+/plugin marketplace add HermeticOrmus/claude-code-game-development
+/plugin install game-architecture@claude-code-game-development
+```
+
+Or from a checkout: `./setup.sh --only game-architecture`.
+
 ## Pattern Selection Guide
 
 | Symptom | Pattern to Apply |

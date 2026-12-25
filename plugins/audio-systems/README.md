@@ -6,6 +6,15 @@ Audio plugin for LibreGameDev. Covers bus architecture, spatial audio, dynamic m
 
 Runtime audio implementation: how sounds are played, routed through buses, spatialized, and dynamically mixed. Does not cover audio production (DAW workflows, sound design) or asset compression (covered by asset-pipelines plugin).
 
+## Install
+
+```
+/plugin marketplace add HermeticOrmus/claude-code-game-development
+/plugin install audio-systems@claude-code-game-development
+```
+
+Or from a checkout: `./setup.sh --only audio-systems`.
+
 ## Architecture Overview
 
 ```

@@ -6,6 +6,15 @@
 
 Godot has gone from "the indie engine some people use" to a genuine alternative to Unity in 4.x. But Godot's idioms are different — Nodes vs. GameObjects, Signals vs. UnityEvents, Resources vs. ScriptableObjects, scene inheritance vs. prefab variants. This plugin encodes Godot-specific patterns so the agent thinks in Godot rather than translating from Unity.
 
+## Install
+
+```
+/plugin marketplace add HermeticOrmus/claude-code-game-development
+/plugin install godot-development@claude-code-game-development
+```
+
+Or from a checkout: `./setup.sh --only godot-development`.
+
 ## Contents
 
 ### Agents

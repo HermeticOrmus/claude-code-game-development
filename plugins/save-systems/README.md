@@ -10,6 +10,15 @@ Save system plugin for LibreGameDev. Covers JSON/binary serialization, save sche
 4. **Separate settings from saves** - Resetting settings must not lose game progress.
 5. **Never save node references** - Save data values (health: 80), not node pointers.
 
+## Install
+
+```
+/plugin marketplace add HermeticOrmus/claude-code-game-development
+/plugin install save-systems@claude-code-game-development
+```
+
+Or from a checkout: `./setup.sh --only save-systems`.
+
 ## Components
 
 - **save-system-engineer**: Agent with expertise in serialization tradeoffs, versioning/migration strategy, atomic writes, slot design by genre, and platform cloud save APIs

@@ -15,6 +15,15 @@ Shader programming plugin for LibreGameDev. Covers Godot's shading language (GLS
 | Cel shading | spatial | `step()` on light dot product |
 | Heat distortion | canvas_item | SCREEN_UV offset by noise |
 
+## Install
+
+```
+/plugin marketplace add HermeticOrmus/claude-code-game-development
+/plugin install shader-programming@claude-code-game-development
+```
+
+Or from a checkout: `./setup.sh --only shader-programming`.
+
 ## Components
 
 - **shader-programmer**: Agent with expertise in Godot shading language, vertex/fragment stages, render modes, effect techniques, post-processing, and GPU performance

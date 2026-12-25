@@ -8,6 +8,15 @@ Input plugin for LibreGameDev. Covers Godot InputMap, Unity new Input System, ga
 - **input-system**: Command for configuring, rebinding, testing feel, and polishing platform-specific input
 - **input-patterns**: Skill library with scaled radial deadzone, jump buffer + coyote time, InputMap configuration, rebinding serialization, virtual joystick, and rumble patterns
 
+## Install
+
+```
+/plugin marketplace add HermeticOrmus/claude-code-game-development
+/plugin install input-systems@claude-code-game-development
+```
+
+Or from a checkout: `./setup.sh --only input-systems`.
+
 ## Core Principle
 
 All gameplay code polls actions by name, never by raw key/button:

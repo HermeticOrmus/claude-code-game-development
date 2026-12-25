@@ -13,6 +13,15 @@ Unreal Engine 5 plugin for LibreGameDev. Covers Gameplay Framework (GameMode/Gam
 | Character/Pawn | Server + all clients | Physical representation, movement |
 | GameInstance | Local only | Session, settings, cross-level data |
 
+## Install
+
+```
+/plugin marketplace add HermeticOrmus/claude-code-game-development
+/plugin install unreal-engine@claude-code-game-development
+```
+
+Or from a checkout: `./setup.sh --only unreal-engine`.
+
 ## Components
 
 - **unreal-developer**: Agent with expertise in Gameplay Framework, Blueprint/C++ hybrid patterns, GAS, Enhanced Input, replication, Lumen/Nanite, and Material system

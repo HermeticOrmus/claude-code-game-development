@@ -6,6 +6,15 @@
 
 Unity has the most surface area of any commercial game engine. MonoBehaviour vs. ECS, Built-in vs. URP vs. HDRP, Resources vs. Addressables vs. AssetBundles — each fork is a real architectural decision with downstream consequences. This plugin encodes Unity-specific expertise so the agent makes those decisions correctly rather than picking the path of least resistance.
 
+## Install
+
+```
+/plugin marketplace add HermeticOrmus/claude-code-game-development
+/plugin install unity-development@claude-code-game-development
+```
+
+Or from a checkout: `./setup.sh --only unity-development`.
+
 ## Contents
 
 ### Agents

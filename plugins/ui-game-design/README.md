@@ -11,6 +11,15 @@ Game UI plugin for LibreGameDev. Covers diegetic vs non-diegetic UI taxonomy, Go
 | Meta | Outside game fiction | Pause menu, save screen, settings |
 | Spatial | 3D world space | Floating enemy health bars, world tooltips |
 
+## Install
+
+```
+/plugin marketplace add HermeticOrmus/claude-code-game-development
+/plugin install ui-game-design@claude-code-game-development
+```
+
+Or from a checkout: `./setup.sh --only ui-game-design`.
+
 ## Components
 
 - **game-ui-designer**: Agent with expertise in Godot Control system, HUD design, menu state machines, inventory systems, dialogue display, accessibility standards, and UI performance
