@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pong</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #020617;
+      color: #22d3ee;
+      font-family: "Courier New", monospace;
+    }
+    canvas {
+      border: 2px solid #22d3ee;
+      max-width: 100%;
+    }
+    p {
+      margin: 12px 0 0;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="pongCanvas" width="800" height="600"></canvas>
+  <p>W / S: move &nbsp; SPACE: start &nbsp; P: pause &nbsp; M: mute &nbsp; R: restart after a win</p>
+
+  <script>
+    // Pong, generated with Claude Code from the prompts in PROMPTS.md.
+
+    // ----- Setup -----
+    const canvas = document.getElementById('pongCanvas');
+    const ctx = canvas.getContext('2d');
+
+    // Sizes and speeds. Speeds are in pixels per step, and the game runs 60 steps per second.
+    const PADDLE_WIDTH = 10;
+    const PADDLE_HEIGHT = 100;
+    const BALL_RADIUS = 10;
+    const STEP = 1 / 60;          // length of one game step, in seconds
+    const MAX_BOUNCE_DY = 5;      // vertical speed of a ball that hits the very edge of a paddle
+    const AI_DEAD_ZONE = 20;      // the AI does not move while the ball is this close to its center
+    const BALL_START_DX = 5;      // horizontal speed of a served ball
+    const SPEED_UP_PER_HIT = 1.05; // each paddle hit makes the ball 5% faster
+    const MAX_SPEED_FACTOR = 2;   // the ball never goes faster than twice its serve speed
+    const WIN_SCORE = 5;          // first side to reach this many points wins
+    const GOAL_STEPS = 60;        // how long "GOAL!" stays on screen: 60 steps, one second
+    const TRAIL_LENGTH = 12;      // how many past ball positions the motion trail keeps
+    const PARTICLES_PER_HIT = 14; // sparks made when the ball hits a paddle
+
+    // Colors: dark blue background, cyan accents, white paddles, ball and scores.
+    const COLORS = {
+      backgroundTop: '#0b1d3a',
+      backgroundBottom: '#020617',
+      accent: '#22d3ee',
+      white: '#fff'
+    };
+
+    // ----- State -----
+    // Player paddle (left), moved with W and S.
+    const player = {
+      x: 20,
+      y: canvas.height / 2 - PADDLE_HEIGHT / 2,
+      width: PADDLE_WIDTH,
+      height: PADDLE_HEIGHT,
+      speed: 6,
+      score: 0
+    };
+
+    // AI paddle (right). It is slower than the player, so it can be beaten.
+    const ai = {
+      x: canvas.width - 20 - PADDLE_WIDTH,
+      y: canvas.height / 2 - PADDLE_HEIGHT / 2,
+      width: PADDLE_WIDTH,
+      height: PADDLE_HEIGHT,
+      speed: 4,
+      score: 0
+    };
+
+    // Ball. dx and dy are its velocity. speedFactor grows with each paddle hit of a rally.
+    const ball = {
+      x: canvas.width / 2,
+      y: canvas.height / 2,
+      dx: BALL_START_DX,
+      dy: 3,
+      radius: BALL_RADIUS,
+      speedFactor: 1
+    };
+
+    // The game as a whole. state is one of:
+    //   'start'    the start screen, waiting for SPACE
+    //   'playing'  the game runs
+    //   'paused'   frozen until P is pressed again
+    //   'gameover' one side has WIN_SCORE points, waiting for R
+    const game = {
+      state: 'start',
+      goalSteps: 0,     // steps left to show "GOAL!"; the ball waits in the center meanwhile
+      winner: '',       // the text of the victory screen
+      muted: false      // M switches the sound off and on
+    };
+
+    // Sound. A browser only lets a page make sound after the user has pressed a key or clicked,
+    // so the AudioContext is made on the first key press, not when the page loads.
+    const audio = {
+      ctx: null
+    };
+
+    // Past positions of the ball, oldest first, drawn as a fading trail.
+    const trail = [];
+
+    // Sparks from paddle hits. Each has a position, a velocity and a life that counts down to 0.
+    const particles = [];
+
+    // Which keys are held down right now, by lower-case name.
+    const keys = {};
+
+    // ----- Sound -----
+    // Make the AudioContext on the first key press. Without Web Audio the game plays in silence.
+    function startAudio() {
+      if (audio.ctx) return;
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (AudioContextClass) audio.ctx = new AudioContextClass();
+    }
+
+    // Play one beep made by an oscillator: no audio file. The pitch slides from startHz to
+    // endHz over the duration (in seconds); give the same value twice for a flat beep.
+    function playTone(startHz, endHz, duration) {
+      if (game.muted || !audio.ctx) return;
+      const now = audio.ctx.currentTime;
+      const oscillator = audio.ctx.createOscillator();
+      const gain = audio.ctx.createGain();
+      oscillator.type = 'square';
+      oscillator.frequency.setValueAtTime(startHz, now);
+      oscillator.frequency.linearRampToValueAtTime(endHz, now + duration);
+      // Start quiet and fade to almost nothing, so the beep does not end with a click.
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      oscillator.connect(gain);
+      gain.connect(audio.ctx.destination);
+      oscillator.start(now);
+      oscillator.stop(now + duration);
+    }
+
+    const sounds = {
+      paddleHit: () => playTone(880, 880, 0.06),    // higher beep
+      wallHit: () => playTone(440, 440, 0.06),      // medium beep
+      score: () => playTone(520, 130, 0.4),         // descending tone
+      gameStart: () => playTone(260, 780, 0.3)      // ascending tone
+    };
+
+    // ----- Input -----
+    window.addEventListener('keydown', (e) => {
+      const key = e.key.toLowerCase();
+      keys[key] = true;
+
+      // The keys below act once per press, not again while the key is held down.
+      if (e.repeat) return;
+      startAudio();
+
+      if (key === ' ') {
+        e.preventDefault();   // stop the page from scrolling
+        if (game.state === 'start') {
+          game.state = 'playing';
+          sounds.gameStart();
+        }
+      } else if (key === 'm') {
+        game.muted = !game.muted;
+      } else if (key === 'p') {
+        if (game.state === 'playing') game.state = 'paused';
+        else if (game.state === 'paused') game.state = 'playing';
+      } else if (key === 'r') {
+        if (game.state === 'gameover') restart();
+      }
+    });
+
+    window.addEventListener('keyup', (e) => {
+      keys[e.key.toLowerCase()] = false;
+    });
+
+    // ----- Update -----
+    // Keep a paddle inside the canvas.
+    function clampPaddle(paddle) {
+      paddle.y = Math.max(0, Math.min(canvas.height - paddle.height, paddle.y));
+    }
+
+    function updatePlayer() {
+      if (keys['w']) player.y -= player.speed;
+      if (keys['s']) player.y += player.speed;
+      clampPaddle(player);
+    }
+
+    // The AI moves its center toward the ball's height. The dead zone and the low speed
+    // give it a slight delay: it reacts late to a steep ball and can miss it.
+    function updateAI() {
+      const aiCenter = ai.y + ai.height / 2;
+      if (aiCenter < ball.y - AI_DEAD_ZONE) {
+        ai.y += ai.speed;
+      } else if (aiCenter > ball.y + AI_DEAD_ZONE) {
+        ai.y -= ai.speed;
+      }
+      clampPaddle(ai);
+    }
+
+    // True when the ball (a circle) overlaps the paddle (a rectangle): find the point of the
+    // rectangle that is closest to the ball's center, and compare its distance with the radius.
+    function ballHitsPaddle(paddle) {
+      const nearestX = Math.max(paddle.x, Math.min(ball.x, paddle.x + paddle.width));
+      const nearestY = Math.max(paddle.y, Math.min(ball.y, paddle.y + paddle.height));
+      const distX = ball.x - nearestX;
+      const distY = ball.y - nearestY;
+      return distX * distX + distY * distY <= ball.radius * ball.radius;
+    }
+
+    // Send the ball back from a paddle. Where it hit decides the angle:
+    // -1 at the top edge of the paddle, 0 at its center, +1 at the bottom edge.
+    function bounceOffPaddle(paddle, direction) {
+      const hitPosition = (ball.y - (paddle.y + paddle.height / 2)) / (paddle.height / 2);
+      ball.speedFactor = Math.min(MAX_SPEED_FACTOR, ball.speedFactor * SPEED_UP_PER_HIT);
+      ball.dx = direction * BALL_START_DX * ball.speedFactor;
+      ball.dy = Math.max(-1, Math.min(1, hitPosition)) * MAX_BOUNCE_DY * ball.speedFactor;
+      spawnParticles(ball.x, ball.y, direction);
+      sounds.paddleHit();
+    }
+
+    // Make a burst of sparks at a paddle hit. They fly away from the paddle (direction is +1
+    // for the left paddle and -1 for the right one) and fan out up and down.
+    function spawnParticles(x, y, direction) {
+      for (let i = 0; i < PARTICLES_PER_HIT; i++) {
+        particles.push({
+          x: x,
+          y: y,
+          dx: direction * (1 + Math.random() * 4),
+          dy: (Math.random() - 0.5) * 8,
+          life: 1
+        });
+      }
+    }
+
+    // Move the sparks, fade them, and drop the ones that have burned out.
+    function updateParticles() {
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.dx;
+        p.y += p.dy;
+        p.life -= 0.04;
+        if (p.life <= 0) particles.splice(i, 1);
+      }
+    }
+
+    // Remember where the ball is now, and forget positions older than TRAIL_LENGTH steps.
+    function updateTrail() {
+      trail.push({ x: ball.x, y: ball.y });
+      if (trail.length > TRAIL_LENGTH) trail.shift();
+    }
+
+    function updateBall() {
+      ball.x += ball.dx;
+      ball.y += ball.dy;
+
+      // Top and bottom walls: put the ball back inside and flip its vertical direction.
+      if (ball.y - ball.radius < 0) {
+        ball.y = ball.radius;
+        ball.dy = Math.abs(ball.dy);
+        sounds.wallHit();
+      } else if (ball.y + ball.radius > canvas.height) {
+        ball.y = canvas.height - ball.radius;
+        ball.dy = -Math.abs(ball.dy);
+        sounds.wallHit();
+      }
+
+      // Paddles. Each check runs only while the ball moves toward that paddle,
+      // so one touch cannot bounce the ball twice.
+      if (ball.dx < 0 && ballHitsPaddle(player)) {
+        bounceOffPaddle(player, 1);
+      } else if (ball.dx > 0 && ballHitsPaddle(ai)) {
+        bounceOffPaddle(ai, -1);
+      }
+
+      // Off the left edge: the AI scores. Off the right edge: the player scores.
+      if (ball.x + ball.radius < 0) {
+        scorePoint(ai);
+      } else if (ball.x - ball.radius > canvas.width) {
+        scorePoint(player);
+      }
+    }
+
+    // Give a point to one side. The fifth point ends the game; any other point shows "GOAL!".
+    function scorePoint(scorer) {
+      scorer.score++;
+      sounds.score();
+      if (scorer.score >= WIN_SCORE) {
+        game.state = 'gameover';
+        game.winner = scorer === player ? 'YOU WIN!' : 'AI WINS!';
+      } else {
+        game.goalSteps = GOAL_STEPS;
+      }
+      resetBall();
+    }
+
+    // Put the ball back in the center at serve speed, and serve it toward the side that just scored.
+    function resetBall() {
+      ball.x = canvas.width / 2;
+      ball.y = canvas.height / 2;
+      ball.speedFactor = 1;
+      ball.dx = ball.dx < 0 ? BALL_START_DX : -BALL_START_DX;
+      ball.dy = (Math.random() - 0.5) * 6;
+      trail.length = 0;
+    }
+
+    // Start a new game after a win: scores to 0, paddles to the middle, a fresh serve.
+    function restart() {
+      player.score = 0;
+      ai.score = 0;
+      player.y = canvas.height / 2 - player.height / 2;
+      ai.y = canvas.height / 2 - ai.height / 2;
+      particles.length = 0;
+      game.goalSteps = 0;
+      game.winner = '';
+      resetBall();
+      game.state = 'playing';
+      sounds.gameStart();
+    }
+
+    // One game step. Nothing moves on the start screen, while paused, or after a win.
+    function update() {
+      if (game.state !== 'playing') return;
+
+      updatePlayer();
+      updateAI();
+      if (game.goalSteps > 0) {
+        game.goalSteps--;     // the ball waits in the center while "GOAL!" shows
+      } else {
+        updateBall();
+        updateTrail();
+      }
+      updateParticles();
+    }
+
+    // ----- Render -----
+    function drawRect(x, y, width, height, color) {
+      ctx.fillStyle = color;
+      ctx.fillRect(x, y, width, height);
+    }
+
+    function drawCircle(x, y, radius, color) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawText(text, x, y, size, color) {
+      ctx.fillStyle = color;
+      ctx.font = size + 'px "Courier New", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(text, x, y);
+    }
+
+    function drawCenterLine() {
+      ctx.strokeStyle = COLORS.accent;
+      ctx.globalAlpha = 0.5;
+      ctx.lineWidth = 2;
+      ctx.setLineDash([10, 10]);
+      ctx.beginPath();
+      ctx.moveTo(canvas.width / 2, 0);
+      ctx.lineTo(canvas.width / 2, canvas.height);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
+    }
+
+    // The background gradient never changes, so it is built once.
+    const background = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    background.addColorStop(0, COLORS.backgroundTop);
+    background.addColorStop(1, COLORS.backgroundBottom);
+
+    // The trail: older positions are drawn smaller and more transparent.
+    function drawTrail() {
+      for (let i = 0; i < trail.length; i++) {
+        const age = (i + 1) / trail.length;   // near 0 for the oldest, 1 for the newest
+        ctx.globalAlpha = age * 0.35;
+        drawCircle(trail[i].x, trail[i].y, ball.radius * age, COLORS.accent);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function drawParticles() {
+      for (const p of particles) {
+        ctx.globalAlpha = p.life;
+        drawRect(p.x - 2, p.y - 2, 4, 4, COLORS.accent);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    // The ball is white with a cyan glow. The glow is a canvas shadow with no offset.
+    function drawBall() {
+      ctx.shadowColor = COLORS.accent;
+      ctx.shadowBlur = 20;
+      drawCircle(ball.x, ball.y, ball.radius, COLORS.white);
+      ctx.shadowBlur = 0;
+    }
+
+    function render() {
+      drawRect(0, 0, canvas.width, canvas.height, background);
+      drawCenterLine();
+      drawTrail();
+      drawParticles();
+      drawRect(player.x, player.y, player.width, player.height, COLORS.white);
+      drawRect(ai.x, ai.y, ai.width, ai.height, COLORS.white);
+      drawBall();
+      drawText(player.score, canvas.width / 4, 50, 32, COLORS.white);
+      drawText(ai.score, canvas.width * 3 / 4, 50, 32, COLORS.white);
+      if (game.muted) drawText('MUTED', canvas.width / 2, canvas.height - 20, 16, COLORS.accent);
+      drawOverlay();
+    }
+
+    // Text on top of the field for every state that is not plain play.
+    function drawOverlay() {
+      const centerX = canvas.width / 2;
+      const centerY = canvas.height / 2;
+
+      if (game.state === 'playing') {
+        if (game.goalSteps > 0) drawText('GOAL!', centerX, centerY - 80, 64, COLORS.accent);
+        return;
+      }
+
+      // Dim the field so the message is easy to read.
+      ctx.globalAlpha = 0.6;
+      drawRect(0, 0, canvas.width, canvas.height, COLORS.backgroundBottom);
+      ctx.globalAlpha = 1;
+
+      if (game.state === 'start') {
+        drawText('PONG', centerX, centerY - 80, 72, COLORS.accent);
+        drawText('Press SPACE to start', centerX, centerY + 70, 28, COLORS.white);
+        drawText('W / S move your paddle. First to ' + WIN_SCORE + ' wins.', centerX, centerY + 110, 18, COLORS.white);
+      } else if (game.state === 'paused') {
+        drawText('PAUSED', centerX, centerY - 80, 56, COLORS.accent);
+        drawText('Press P to resume', centerX, centerY + 70, 24, COLORS.white);
+      } else if (game.state === 'gameover') {
+        drawText(game.winner, centerX, centerY - 80, 64, COLORS.accent);
+        drawText(player.score + ' : ' + ai.score, centerX, centerY + 70, 32, COLORS.white);
+        drawText('Press R to restart', centerX, centerY + 110, 24, COLORS.white);
+      }
+    }
+
+    // ----- Game loop -----
+    // requestAnimationFrame calls gameLoop once per screen refresh. The game itself advances in
+    // fixed steps of 1/60 second, so it plays at the same speed on a 60 Hz and a 144 Hz screen.
+    let lastTime = null;
+    let unsimulated = 0;
+
+    function gameLoop(now) {
+      if (lastTime !== null) {
+        // Cap the catch-up so a tab that was in the background does not jump ahead.
+        unsimulated += Math.min((now - lastTime) / 1000, 0.25);
+      }
+      lastTime = now;
+
+      while (unsimulated >= STEP) {
+        update();
+        unsimulated -= STEP;
+      }
+
+      render();
+      requestAnimationFrame(gameLoop);
+    }
+
+    requestAnimationFrame(gameLoop);
+  </script>
+</body>
+</html>

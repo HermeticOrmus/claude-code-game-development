@@ -599,9 +599,11 @@ Real-world development stories. The section README outlines four case studies (p
 
 ### Described here, not in the repository yet
 
-The README has described the directories below since the first release, but they have not been added: there is no `examples/`, `templates/`, `prompts/`, `resources/`, or `community/` directory, and `tools/` holds the meta-prompting framework rather than the JavaScript utilities listed. They stay here as the plan, and each is a good first contribution (see [Contributing](#contributing)). What ships today is `plugins/`, `docs/`, and `tools/meta-prompting-framework/`.
+The README has described the directories below since the first release, but most of them have not been added: `examples/` holds one game so far ([Pong](examples/01-simple-games/pong/)), there is no `templates/`, `prompts/`, `resources/`, or `community/` directory, and `tools/` holds the meta-prompting framework rather than the JavaScript utilities listed. They stay here as the plan, and each is a good first contribution (see [Contributing](#contributing)). What ships today is `plugins/`, `docs/`, and `tools/meta-prompting-framework/`.
 
-### `/examples` - 10+ Complete Working Games (not added yet)
+### `/examples` - 10+ Complete Working Games (one added: Pong)
+
+In the repository today: [Pong](examples/01-simple-games/pong/), one `index.html` that opens in a browser with no build step, with a README on its architecture and the prompts that built it. Every other game in this section is not added yet.
 
 #### Simple Games (`01-simple-games/`)
 Six complete games perfect for learning fundamentals:
@@ -717,28 +719,28 @@ Planned helper tools for game development with Claude Code (not added yet):
 
 Explore 10+ complete, working games ranging from simple classics to complex multiplayer experiences:
 
-> **Not in the repository yet.** The games below are specs: each one lists what to build and which techniques it teaches, and the `Try It` paths show where each game will live once it is added. You can build any of them today with Claude Code, the docs, and the game plugins. Pong is the exception: [`docs/01-getting-started/first-game-in-10-minutes.md`](docs/01-getting-started/first-game-in-10-minutes.md) builds it step by step.
+> **Not in the repository yet.** The games below are specs: each one lists what to build and which techniques it teaches, and the `Try It` paths show where each game will live once it is added. You can build any of them today with Claude Code, the docs, and the game plugins. Pong is the exception: it is in the repository at [`examples/01-simple-games/pong/`](examples/01-simple-games/pong/), built with the prompts of [`docs/01-getting-started/first-game-in-10-minutes.md`](docs/01-getting-started/first-game-in-10-minutes.md).
 
 ### Simple Games - Perfect for Learning
 
 #### Pong
-**Complexity**: Beginner | **Time to Build**: 15-30 min with Claude Code | **Lines of Code**: ~350
+**Complexity**: Beginner | **Time to Build**: 15-30 min with Claude Code | **Lines of Code**: 475, in one file | **Status**: in the repository
 
 Classic arcade game demonstrating core concepts:
 - Game loop and timing
 - Collision detection
-- AI opponent with adjustable difficulty
+- AI opponent (its speed and its dead zone are two numbers in the file)
 - Score tracking and game states
 - Canvas 2D rendering
 
 **What You'll Learn**: Basic game structure, physics, AI fundamentals
 
-**Try It**: `examples/01-simple-games/pong/index.html`
+**Try It**: open [`examples/01-simple-games/pong/index.html`](examples/01-simple-games/pong/index.html) in a browser. The folder's [README](examples/01-simple-games/pong/README.md) explains the code.
 
 **Claude Code Highlights**:
 - Generated complete game with one initial prompt
-- Refined AI difficulty with follow-up prompt
-- Added particle effects in 30 seconds
+- Three follow-up prompts added the visual effects, the game states and the sound
+- Every prompt is in [`PROMPTS.md`](examples/01-simple-games/pong/PROMPTS.md), with what it changed
 
 ---
 
