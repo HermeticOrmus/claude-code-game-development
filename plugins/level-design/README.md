@@ -6,6 +6,15 @@ Level design plugin for LibreGameDev. Covers greyboxing workflow, Godot TileMap/
 
 Greybox before art. Test before polish. Every level starts as boxes and gets art only after the space works as gameplay.
 
+## Install
+
+```
+/plugin marketplace add HermeticOrmus/claude-code-game-development
+/plugin install level-design@claude-code-game-development
+```
+
+Or from a checkout: `./setup.sh --only level-design`.
+
 ## Components
 
 - **level-designer**: Agent with expertise in greyboxing, TileMap, NavMesh, streaming, and environmental storytelling

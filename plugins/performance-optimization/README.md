@@ -6,6 +6,15 @@ Performance plugin for LibreGameDev. Covers GPU profiling with RenderDoc, Godot 
 
 Profile first. Measure the actual bottleneck. Never optimize by intuition.
 
+## Install
+
+```
+/plugin marketplace add HermeticOrmus/claude-code-game-development
+/plugin install performance-optimization@claude-code-game-development
+```
+
+Or from a checkout: `./setup.sh --only performance-optimization`.
+
 ## Components
 
 - **game-perf-engineer**: Agent who diagnoses CPU/GPU bottlenecks and applies targeted solutions with measured validation

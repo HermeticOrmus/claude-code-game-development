@@ -11,8 +11,7 @@ Game state management is the art and science of organizing, tracking, and updati
 5. [Game Phase Management](#game-phase-management)
 6. [Separating State Concerns](#separating-state-concerns)
 7. [State Persistence and Save Systems](#state-persistence-and-save-systems)
-8. [Complete Implementations](#complete-implementations)
-9. [Best Practices and Anti-Patterns](#best-practices-and-anti-patterns)
+8. [Best Practices and Anti-Patterns](#best-practices-and-anti-patterns)
 
 ## What is Game State?
 

@@ -1,3 +1,8 @@
+---
+description: Write comprehensive failing tests following TDD red phase principles
+argument-hint: "<feature or component to write tests for>"
+---
+
 Write comprehensive failing tests following TDD red phase principles.
 
 [Extended thinking: Generates failing tests that properly define expected behavior using test-automator agent.]

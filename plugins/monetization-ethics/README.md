@@ -8,6 +8,15 @@ Every monetization decision must pass: "Does this empower players or extract fro
 
 Extraction (dark patterns) destroys player trust and creates regulatory risk. Ethical monetization builds long-term relationships and sustainable revenue.
 
+## Install
+
+```
+/plugin marketplace add HermeticOrmus/claude-code-game-development
+/plugin install monetization-ethics@claude-code-game-development
+```
+
+Or from a checkout: `./setup.sh --only monetization-ethics`.
+
 ## Dark Patterns Reference
 
 | Pattern | What it does | Ethical alternative |

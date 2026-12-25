@@ -12,6 +12,15 @@ Playtesting plugin for LibreGameDev. Covers session design protocols, quantitati
 | "Why do players quit?" | Funnel analytics + debrief: "what was the most confusing moment?" |
 | Pre-launch readiness | Full session: tutorial -> end, completion rate target > 70% |
 
+## Install
+
+```
+/plugin marketplace add HermeticOrmus/claude-code-game-development
+/plugin install playtesting@claude-code-game-development
+```
+
+Or from a checkout: `./setup.sh --only playtesting`.
+
 ## Components
 
 - **playtest-coordinator**: Agent with expertise in session protocols, observation vs think-aloud, funnel analysis, recruitment, A/B testing methodology, and finding prioritization

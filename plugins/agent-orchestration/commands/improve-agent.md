@@ -1,3 +1,8 @@
+---
+description: Improve an existing agent through performance baselines, prompt engineering, A/B testing, and staged rollout
+argument-hint: "<agent to improve>"
+---
+
 # Agent Performance Optimization Workflow
 
 Systematic improvement of existing agents through performance analysis, prompt engineering, and continuous iteration.

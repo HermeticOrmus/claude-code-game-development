@@ -163,10 +163,12 @@ Each case study includes:
 
 ## Navigation
 
-- [Platformer Game Breakdown](./platformer-game-breakdown.md) - Fast-paced game jam development
-- [Puzzle Game Deep Dive](./puzzle-game-deep-dive.md) - Mobile-first puzzle game
-- [Multiplayer Shooter Analysis](./multiplayer-shooter-analysis.md) - Networking and scalability
-- [Procedural RPG Study](./procedural-rpg-study.md) - Procedural generation challenges
+These four case studies are outlined on this page. The full write-ups are not written yet.
+
+- Platformer Game Breakdown - Fast-paced game jam development
+- Puzzle Game Deep Dive - Mobile-first puzzle game
+- Multiplayer Shooter Analysis - Networking and scalability
+- Procedural RPG Study - Procedural generation challenges
 
 ## What Success Looks Like
 
@@ -206,6 +208,6 @@ These case studies define success differently:
 
 ## Next Steps
 
-Start with the [Platformer Game Breakdown](./platformer-game-breakdown.md) to see a complete game jam workflow, or jump to the project that most closely matches your interests.
+Start with the Platformer Game Breakdown to see a complete game jam workflow, or jump to the project that most closely matches your interests.
 
 **Remember**: The goal isn't to recreate these games—it's to learn the processes, patterns, and problem-solving approaches that make game development successful.

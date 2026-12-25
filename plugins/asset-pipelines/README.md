@@ -6,6 +6,15 @@ Asset pipeline plugin for LibreGameDev. Covers texture compression, import confi
 
 The path from source art to runtime-optimized assets. Includes import settings, compression format selection by platform, atlasing strategies, and automated validation. Does not cover 3D modeling, rigging, or audio production.
 
+## Install
+
+```
+/plugin marketplace add HermeticOrmus/claude-code-game-development
+/plugin install asset-pipelines@claude-code-game-development
+```
+
+Or from a checkout: `./setup.sh --only asset-pipelines`.
+
 ## Memory Budget Reference
 
 | Platform | Texture Budget | Audio Budget | Recommended Formats |
