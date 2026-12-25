@@ -358,6 +358,22 @@
       "source": "./plugins/libre-gamedev-hooks"
     },
     {
+      "name": "web-game-development",
+      "description": "Browser games with Phaser 3 and Three.js: Phaser scenes, Arcade and Matter.js physics, sprite animation, and Tiled tilemaps; Three.js scene setup, lighting, camera controls, a fixed timestep loop, and cannon-es physics.",
+      "version": "1.0.0",
+      "category": "gaming",
+      "keywords": [
+        "phaser",
+        "phaser3",
+        "threejs",
+        "html5-games",
+        "web-games",
+        "typescript",
+        "gamedev"
+      ],
+      "source": "./plugins/web-game-development"
+    },
+    {
       "name": "code-documentation",
       "description": "Documentation generation, code explanation, and technical writing with automated doc generation and tutorial creation",
       "version": "1.2.0",
